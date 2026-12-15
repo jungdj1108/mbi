@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-MBI 평가 설문 및 코멘트 생성기</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <h1>K-MBI 일상생활동작 평가</h1>
+      <div class="progress-wrap" id="progressWrap" style="display:none;">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText">1 / 10</span>
+      </div>
+    </header>
+
+    <!-- 1. 시작 화면 -->
+    <section id="startScreen" class="card">
+      <h2>평가 기본 정보</h2>
+      <p class="desc">환자 또는 보호자가 현재 일상생활 수행 상태를 체크하면 K-MBI 점수와 임상 코멘트가 자동 생성됩니다.</p>
+
+      <div class="form-group">
+        <label>성별 (개인위생 항목 면도/화장 분기용)</label>
+        <div class="radio-row">
+          <label class="chip"><input type="radio" name="gender" value="M" checked /> 남성</label>
+          <label class="chip"><input type="radio" name="gender" value="F" /> 여성</label>
+        </div>
+      </div>
+
+      <div class="form-group" id="makeupGroup" style="display:none;">
+        <label>평소 화장 여부</label>
+        <div class="radio-row">
+          <label class="chip"><input type="radio" name="makeup" value="Y" checked /> 평소 화장함</label>
+          <label class="chip"><input type="radio" name="makeup" value="N" /> 평소 화장 안 함</label>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn primary full">평가 시작하기</button>
+    </section>
+
+    <!-- 2. 설문 화면 -->
+    <section id="surveyScreen" class="card" style="display:none;">
+      <div class="item-badge" id="itemBadge">Self-care</div>
+      <h2 id="itemTitle">1. 개인위생 (Personal Hygiene)</h2>
+      <p class="desc" id="itemDesc"></p>
+
+      <div id="questionArea"></div>
+
+      <div class="form-group note-group">
+        <label for="itemMemo">기타 특이사항 (선택 입력 — 코멘트에 자동 추가됨)</label>
+        <input type="text" id="itemMemo" placeholder="예: 밤에만 이동변기 사용, 비데 사용, Foley 유지 중 등" />
+      </div>
+
+      <div class="nav-buttons">
+        <button id="prevBtn" class="btn secondary">이전</button>
+        <button id="nextBtn" class="btn primary">다음</button>
+      </div>
+    </section>
+
+    <!-- 3. 결과 화면 -->
+    <section id="resultScreen" class="card" style="display:none;">
+      <div class="result-top">
+        <div>
+          <h2>K-MBI 평가 결과</h2>
+          <p class="desc">자동 생성된 코멘트는 현장에서 직접 수정 후 복사할 수 있습니다.</p>
+        </div>
+        <div class="total-box">
+          <span class="total-label">총점</span>
+          <span class="total-score" id="totalScore">0</span>
+          <span class="total-max" id="totalMax">/ 100</span>
+        </div>
+      </div>
+
+      <div class="domain-grid">
+        <div class="domain-card"><span>Self-care</span><strong id="scoreSelf">0 / 40</strong></div>
+        <div class="domain-card"><span>Mobility</span><strong id="scoreMob">0 / 40</strong></div>
+        <div class="domain-card"><span>Sphincter</span><strong id="scoreSph">0 / 20</strong></div>
+      </div>
+
+      <div class="toolbar no-print">
+        <div class="toggle-group">
+          <button id="fmtKrBtn" class="btn small active">한글 서술형</button>
+          <button id="fmtEmrBtn" class="btn small">EMR 요약형</button>
+        </div>
+        <div class="action-group">
+          <button id="copyAllBtn" class="btn primary small">전체 텍스트 복사</button>
+          <button id="printBtn" class="btn secondary small">인쇄 / PDF</button>
+          <button id="restartBtn" class="btn secondary small">다시 평가</button>
+        </div>
+      </div>
+
+      <div id="resultList" class="result-list"></div>
+    </section>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
